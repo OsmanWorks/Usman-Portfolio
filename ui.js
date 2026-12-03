@@ -14,7 +14,7 @@
     : /showcase/.test(page) ? 'showcase'
     : /journey/.test(page) ? 'journey'
     : /packages/.test(page) ? 'packages'
-    : /shop|weather|nearby|store/.test(page) ? 'more' : '';
+    : /shop|weather|nearby|store|live-earth/.test(page) ? 'more' : '';
   var legacy = key === 'more';
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var each = function (sel, fn, root) { Array.prototype.forEach.call((root || d).querySelectorAll(sel), fn); };
@@ -77,7 +77,7 @@
   /* ---------- header ---------- */
   var roll = function (t) { return '<span class="roll"><span data-t="' + t + '">' + t + '</span></span>'; };
   var links = [['index.html', 'Home', 'home'], ['all-projects.html', 'Work', 'work'], ['showcase.html', 'Showcase', 'showcase'], ['journey.html', 'Journey', 'journey'], ['packages.html', 'Packages', 'packages']];
-  var more = [['shop.html', 'Shop'], ['weather.html', 'Weather'], ['nearby.html', 'Nearby']];
+  var more = [['shop.html', 'Shop'], ['weather.html', 'Weather'], ['nearby.html', 'Nearby'], ['live-earth.html', 'Live Earth']];
   var h = d.getElementById('u-header');
   if (h) {
     h.className = 'u-nav';
