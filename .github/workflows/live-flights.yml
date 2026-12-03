@@ -1,0 +1,36 @@
+# Refreshes the flight snapshot used by live-earth.html.
+# Writes flights.json to the `live-data` branch (one commit, force-pushed),
+# so the main branch history stays clean.
+name: Live flights data
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-flights
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch aircraft positions
+        run: python3 tools/fetch_flights.py
+
+      - name: Publish to live-data branch
+        run: |
+          mkdir -p /tmp/out && cp flights.json /tmp/out/ && cd /tmp/out
+          git init -q -b live-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flights.json
+          git commit -qm "flights $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live-data
